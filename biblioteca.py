@@ -24,12 +24,58 @@ def prestar_libro(indice):
     else:
         print("❌ Índice inválido")
 
-# Agregar libros de ejemplo
+def devolver_libro(indice):
+    if 0 <= indice < len(libros):
+        if not libros[indice]["disponible"]:
+            libros[indice]["disponible"] = True
+            print(f"✅ Libro '{libros[indice]['titulo']}' devuelto")
+        else:
+            print("❌ El libro no estaba prestado")
+    else:
+        print("❌ Índice inválido")
+
+def mostrar_menu():
+    print("\n" + "="*40)
+    print("     SISTEMA DE BIBLIOTECA")
+    print("="*40)
+    print("1. Agregar libro")
+    print("2. Mostrar libros")
+    print("3. Prestar libro")
+    print("4. Devolver libro")
+    print("5. Salir")
+    print("="*40)
+
+# Datos de ejemplo
 agregar_libro("El Principito", "Antoine de Saint-Exupéry")
 agregar_libro("Cien años de soledad", "Gabriel García Márquez")
 agregar_libro("Don Quijote", "Miguel de Cervantes")
 
-print("\n--- PRESTAMO ---")
-mostrar_libros()
-prestar_libro(0)
-mostrar_libros()
+while True:
+    mostrar_menu()
+    opcion = input("Seleccione una opción: ")
+    
+    if opcion == "1":
+        titulo = input("Título: ")
+        autor = input("Autor: ")
+        agregar_libro(titulo, autor)
+    elif opcion == "2":
+        mostrar_libros()
+    elif opcion == "3":
+        mostrar_libros()
+        try:
+            idx = int(input("Número del libro a prestar: ")) - 1
+            prestar_libro(idx)
+        except:
+            print("❌ Ingrese un número válido")
+    elif opcion == "4":
+        mostrar_libros()
+        try:
+            idx = int(input("Número del libro a devolver: ")) - 1
+            devolver_libro(idx)
+        except:
+            print("❌ Ingrese un número válido")
+    elif opcion == "5":
+        print("¡Hasta luego!")
+        break
+    else:
+        print("❌ Opción inválida")
