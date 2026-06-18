@@ -1,5 +1,6 @@
-# Sistema de Biblioteca - EC3
+# Sistema de Biblioteca - EC3 - Versión final v2.0
 # Autor: Ranilla
+# Versión final - Sistema de Biblioteca v2.0
 
 libros = []
 
@@ -49,6 +50,10 @@ def mostrar_menu():
 agregar_libro("El Principito", "Antoine de Saint-Exupéry")
 agregar_libro("Cien años de soledad", "Gabriel García Márquez")
 agregar_libro("Don Quijote", "Miguel de Cervantes")
+# === MEJORAS VERSIÓN FINAL ===
+print("\n📖 BIENVENIDO AL SISTEMA DE BIBLIOTECA v2.0")
+print(f"📚 {len(libros)} libros disponibles en el sistema")
+print("="*40)
 
 while True:
     mostrar_menu()
@@ -75,7 +80,8 @@ while True:
         except:
             print("❌ Ingrese un número válido")
     elif opcion == "5":
-        print("¡Hasta luego!")
+        print("\n📚 ¡Gracias por usar el Sistema de Biblioteca!")
+        print(f"Total de libros registrados: {len(libros)}")
         break
     else:
         print("❌ Opción inválida")
